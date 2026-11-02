@@ -99,12 +99,41 @@ The odd strings `345gs5662d34` and `3245gs5662d34` are a recognisable botnet sig
 ## What BRUTU$ did and did not do
 
 It raised alerts for the cluster, spray activity and the real-sshd probes, and tagged most of them with lists.
-It did **not** have file reputation data this time: the VirusTotal lookup (v1.16.0) was not yet enabled on the
-server during this window, so the hashes below are unverified. That is the next step.
+After the capture window I enabled the VirusTotal lookup (v1.16.0) on the server, so the main hashes below now
+have verdicts. Only a hash is sent, never the file.
+
+| File | Detections | VirusTotal family |
+|---|---|---|
+| `redtail.i686` | 38/75 | trojan.malxmr |
+| `.16` dropper | 36/75 | miner.malxmr / rootkit |
+| `redtail.arm7` | 36/75 | trojan.abminer |
+| `redtail.riscv` | 35/75 | trojan.abminer |
+| `.b0s` dropper | 34/75 | miner.processhider / rootkit |
+| `redtail.arm8` | 34/75 | trojan.abminer |
+| `mdrfckr` command output | 33/75 | trojan.shell / malkey |
+| `redtail.x86_64` | 33/75 | trojan.malxmr |
+| `setup.sh` | 28/75 | trojan.sagent |
+| `clean.sh` | 22/75 | trojan.qwexlafiba |
+
+So `.16`, `.b0s` and the RedTail kit are all Monero miners, with a process-hiding rootkit in the first two. A few
+rare one-off uploads were not looked up yet (the background scan only covers the last day), and one downloaded file came back with 0 detections.
+
+## Two things the data showed afterwards
+
+**One botnet, two fingerprints.** The odd credentials `345gs5662d34` / `3245gs5662d34` were used by 415 IPs and
+the `mdrfckr` key by 428. The two sets overlap heavily (409 IPs are in both), so they are very likely the same botnet: it logs in with
+that password, then replaces `authorized_keys`.
+
+**Clusters by network.** Grouping sessions by /24 shows the noise is operator-shaped. `109.160.32.0/24` (5 hosts)
+made 37.5% of all sessions and `77.239.124.0/24` another 31.5%. The droppers come from different blocks
+(`195.178.110.0/24`, `2.57.122.0/24`, `92.118.39.0/24`), all using the Go client.
+
+Both ideas are now in BRUTU$ v1.17.0: static **signatures** (a login, command, file hash or client banner that
+matches a known campaign is tagged at once) and **network clusters** in the dashboard and report.
 
 ## Indicators
 
-Hints for defenders, not verdicts.
+Hints for defenders, not verdicts (VirusTotal detections are listed above).
 
 | Type | Value |
 |---|---|
