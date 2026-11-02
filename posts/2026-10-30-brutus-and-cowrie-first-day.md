@@ -147,7 +147,7 @@ Lessons:
 These are ideas, not promises:
 
 - Label known campaigns (for example by the `mdrfckr` key fingerprint).
-- Look up the SHA256 of captured files on a reputation service automatically.
+- ~~Look up the SHA256 of captured files on a reputation service automatically.~~ Done in BRUTU$ v1.16.0 (VirusTotal).
 - Export a ready-made incident summary like this one from the dashboard.
 
 ## Indicators
