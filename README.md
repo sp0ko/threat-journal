@@ -6,6 +6,7 @@ Notes from running my own security tools against real internet traffic.
 
 | Date | Post |
 |---|---|
+| 2026-11-04 | [After BRUTU$ v1.17.0: the honeypot caught the same campaigns in real time](posts/2026-11-04-cowrie-after-v117.md) |
 | 2026-11-02 | [Four days of a Cowrie honeypot: 15,000 sessions, one noisy cluster, a growing botnet](posts/2026-11-02-honeypot-weekend-four-days.md) |
 | 2026-10-30 | [A Cowrie honeypot in front of BRUTU$: what the internet did in 9 hours](posts/2026-10-30-brutus-and-cowrie-first-day.md) |
 
